@@ -1,6 +1,6 @@
 import React from "react";
 
-const Navbar = ({onAddEmployee}) => {
+const Navbar = ({onAddEmployee,name,setName}) => {
   return (
     <nav className=" bg-white border-gray-200 dark:bg-gray-900">
       <div className="max-w-screen-xl flex flex-wrap items-center justify-between mx-auto p-4">
@@ -88,6 +88,8 @@ const Navbar = ({onAddEmployee}) => {
             <input
               type="search"
               id="default-search"
+              value={name}
+              onChange={ (e)=> setName(e.target.value) }
               className="block w-full p-4 ps-10 text-sm text-gray-900 border 
                 border-gray-300 rounded-lg bg-gray-50 focus:ring-blue-500 
                 focus:border-blue-500 dark:bg-gray-700 dark:border-gray-600 

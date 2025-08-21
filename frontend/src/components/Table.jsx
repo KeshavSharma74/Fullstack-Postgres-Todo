@@ -1,21 +1,41 @@
-import React from 'react'
+import React, { useEffect, useState } from 'react'
+import axios from "axios"
 
-const Table = ({onAddEmployee}) => {
+const Table = ({onEditEmployee, name}) => {
+  const [clients, setClients] = useState([]);
 
+  useEffect(() => {
+    const fetchData = async () => {
+      try {
+        const response = await axios.get('http://localhost:3000/api/v1/get-employees');
+        // console.log("response : ", response);
+        setClients(response.data.data);
+      } catch (error) {
+        console.log(error);
+      }
+    }
+    fetchData();
+  },)
 
-const clients = [
-  { name: "Keshav Sharma", email: "keshav.sharma@example.com", job: "Full Stack Developer", rate: 120, isactive: true },
-  { name: "Tanya Mukhija", email: "tanya.mukhija@example.com", job: "UI/UX Designer", rate: 95, isactive: true },
-  { name: "Rahul Mehta", email: "rahul.mehta@example.com", job: "Backend Engineer", rate: 110, isactive: false },
-  { name: "Sneha Kapoor", email: "sneha.kapoor@example.com", job: "Frontend Developer", rate: 105, isactive: true },
-  { name: "Arjun Verma", email: "arjun.verma@example.com", job: "Project Manager", rate: 150, isactive: true },
-  { name: "Simran Kaur", email: "simran.kaur@example.com", job: "QA Engineer", rate: 90, isactive: false },
-  { name: "Vikram Singh", email: "vikram.singh@example.com", job: "DevOps Engineer", rate: 130, isactive: true },
-  { name: "Ananya Gupta", email: "ananya.gupta@example.com", job: "Data Scientist", rate: 160, isactive: true },
-  { name: "Rohan Patel", email: "rohan.patel@example.com", job: "Mobile Developer", rate: 115, isactive: false },
-  { name: "Meera Joshi", email: "meera.joshi@example.com", job: "HR Manager", rate: 100, isactive: true },
-];
+  const handleDelete = async(id)=>{
+    try{
+      const response = await axios.delete(`http://localhost:3000/api/v1/delete-employee/${id}`);
+      if(response.data.data){
+        console.log("Employee Deleted Successfully.");
+      }
+      else{
+        console.log("Employee cannot be deleted :", response)
+      }
+    }
+    catch(error){
+      console.log("Employee cannot be deleted : ",error);
+    }
+  }
 
+  // ✅ filter clients by search term (case-insensitive)
+  const filteredClients = clients.filter(client =>
+    client.name.toLowerCase().includes(name.toLowerCase())
+  );
 
   return (
     <div className="mt-3 relative overflow-x-auto shadow-md sm:rounded-lg">
@@ -33,65 +53,73 @@ const clients = [
           </tr>
         </thead>
         <tbody>
-            {
-                clients.map( (client,index) => (
-                        <tr key={index} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
-                            <th
-                            scope="row"
-                            className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
-                            >
-                            {index+1}
-                            </th>
-                            <td className="px-6 py-4">{client.name}</td>
-                            <td className="px-6 py-4">{client.email}</td>
-                            <td className="px-6 py-4">{client.job}</td>
-                            <td className="px-6 py-4">{client.rate}</td>
-                            <td className="px-6 py-4">
-                            {client.isactive ? (
-                                <button
-                                type="button"
-                                className="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 
+          {filteredClients.length > 0 ? (
+            filteredClients.map((client, index) => (
+              <tr key={index} className="bg-white border-b dark:bg-gray-800 dark:border-gray-700 border-gray-200">
+                <th
+                  scope="row"
+                  className="px-6 py-4 font-medium text-gray-900 whitespace-nowrap dark:text-white"
+                >
+                  {index + 1}
+                </th>
+                <td className="px-6 py-4">{client.name}</td>
+                <td className="px-6 py-4">{client.email}</td>
+                <td className="px-6 py-4">{client.job}</td>
+                <td className="px-6 py-4">{client.rate}</td>
+                <td className="px-6 py-4">
+                  {client.isactive ? (
+                    <button
+                      type="button"
+                      className="text-white bg-blue-700 hover:bg-blue-800 focus:outline-none focus:ring-4 
                                 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center 
                                 me-2 mb-2 dark:bg-blue-600 dark:hover:bg-blue-700 dark:focus:ring-blue-800"
-                                >
-                                Active
-                                </button>
-                            ) : (
-                                <button
-                                type="button"
-                                className="text-blue-700 border border-blue-700 hover:bg-blue-100 focus:outline-none 
+                    >
+                      Active
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      className="text-blue-700 border border-blue-700 hover:bg-blue-100 focus:outline-none 
                                 focus:ring-4 focus:ring-blue-300 font-medium rounded-full text-sm px-5 py-2.5 text-center 
                                 me-2 mb-2 dark:border-blue-500 dark:text-blue-500 dark:hover:bg-gray-800 dark:hover:text-white 
                                 dark:focus:ring-blue-800"
-                                >
-                                Inactive
-                                </button>
-                            )}
-                            </td>
-                            <td>
-                            <button
-                                type="button"
-                                className="focus:outline-none text-white bg-purple-700 hover:bg-purple-800 
+                    >
+                      Inactive
+                    </button>
+                  )}
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    className="focus:outline-none text-white bg-purple-700 hover:bg-purple-800 
                                 focus:ring-4 focus:ring-purple-300 font-medium rounded-lg text-sm px-5 py-2.5 
                                 mb-2 dark:bg-purple-600 dark:hover:bg-purple-700 dark:focus:ring-purple-900"
-                                onClick={onAddEmployee}
-                            >
-                                Update
-                            </button>
-                            </td>
-                            <td>
-                            <button
-                                type="button"
-                                className="focus:outline-none text-white bg-red-700 hover:bg-red-800 
+                    onClick={() => onEditEmployee(client)}
+                    
+                  >
+                    Update
+                  </button>
+                </td>
+                <td>
+                  <button
+                    type="button"
+                    onClick={ ()=>handleDelete(client.id)}
+                    className="focus:outline-none text-white bg-red-700 hover:bg-red-800 
                                 focus:ring-4 focus:ring-red-300 font-medium rounded-lg text-sm px-5 py-2.5 
                                 me-2 mb-2 dark:bg-red-600 dark:hover:bg-red-700 dark:focus:ring-red-900"
-                            >
-                                Delete
-                            </button>
-                            </td>
-                        </tr>
-                ) )
-            }
+                  >
+                    Delete
+                  </button>
+                </td>
+              </tr>
+            ))
+          ) : (
+            <tr>
+              <td colSpan="8" className="text-center py-4 text-gray-500">
+                No employees found
+              </td>
+            </tr>
+          )}
         </tbody>
       </table>
     </div>

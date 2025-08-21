@@ -1,27 +1,42 @@
-import React, { useState } from "react";
+import axios from "axios";
 
-const Modal = ({ isOpen, onClose }) => {
-  const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
-  const [salary, setSalary] = useState(0);
-  const [status, setStatus] = useState("Active");
-  const [job, setJob] = useState("");
+const Modal = ({ isOpen, onClose,employeeName,setEmployeeName,email,setEmail,salary,setSalary,status,setStatus,job,setJob,editingEmployee }) => {
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async(e) => {
     e.preventDefault();
 
-    const newEmployee = {
-      name,
+    const employeeData = {
+      name:employeeName,
       email,
       job,
-      salary,
-      status,
+      rate:salary,
+      isactive:status==="Active",
     };
 
-    console.log("New Employee:", newEmployee);
-    // here you can pass it to parent or API
+    try{
+      let response;
+      if(editingEmployee) {
+        // Update existing employee
+        response = await axios.put(`http://localhost:3000/api/v1/update-employee/${editingEmployee.id}`, employeeData);
+        console.log("Employee updated successfully");
+      } else {
+        // Create new employee
+        response = await axios.post('http://localhost:3000/api/v1/create-employee', employeeData);
+        console.log("Employee created successfully");
+      }
+
+      if(response.data.success){
+        console.log(editingEmployee ? "Employee updated successfully" : "Employee created successfully");
+      }
+      else{
+        console.log("Employee operation failed:", response);
+      }
+    }
+    catch(error){
+      console.log(error);
+    }
 
     onClose(); // close modal
   };
@@ -41,7 +56,7 @@ const Modal = ({ isOpen, onClose }) => {
             rounded-t dark:border-gray-600 border-gray-200"
           >
             <h3 className="text-lg font-semibold text-gray-900 dark:text-white">
-              Create New Employee
+              {editingEmployee ? "Update Employee" : "Create New Employee"}
             </h3>
             <button
               type="button"
@@ -82,8 +97,8 @@ const Modal = ({ isOpen, onClose }) => {
                 <input
                   type="text"
                   id="name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  value={employeeName}
+                  onChange={(e) => setEmployeeName(e.target.value)}
                   className="bg-gray-50 border border-gray-300 text-gray-900 text-sm 
                   rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 
                   dark:bg-gray-600 dark:border-gray-500 dark:placeholder-gray-400 dark:text-white 
@@ -186,19 +201,7 @@ const Modal = ({ isOpen, onClose }) => {
               px-5 py-2.5 my-2 text-center dark:bg-blue-600 dark:hover:bg-blue-700 
               dark:focus:ring-blue-800 "
             >
-              {/* <svg
-                className="me-1 -ms-1 w-5 h-5"
-                fill="currentColor"
-                viewBox="0 0 20 20"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <path
-                  fillRule="evenodd"
-                  d="M10 5a1 1 0 011 1v3h3a1 1 0 110 2h-3v3a1 1 0 11-2 0v-3H6a1 1 0 110-2h3V6a1 1 0 011-1z"
-                  clipRule="evenodd"
-                />
-              </svg> */}
-              Save Employee
+              {editingEmployee ? "Update Employee" : "Save Employee"}
             </button>
           </form>
         </div>
