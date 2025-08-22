@@ -19,11 +19,11 @@ const Modal = ({ isOpen, onClose,employeeName,setEmployeeName,email,setEmail,sal
       let response;
       if(editingEmployee) {
         // Update existing employee
-        response = await axios.put(`http://localhost:3000/api/v1/update-employee/${editingEmployee.id}`, employeeData);
+        response = await axios.put(`https://employee-management-system-postgres-two.vercel.app/api/v1/update-employee/${editingEmployee.id}`, employeeData);
         console.log("Employee updated successfully");
       } else {
         // Create new employee
-        response = await axios.post('http://localhost:3000/api/v1/create-employee', employeeData);
+        response = await axios.post('https://employee-management-system-postgres-two.vercel.app/api/v1/create-employee', employeeData);
         console.log("Employee created successfully");
       }
 

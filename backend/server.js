@@ -15,7 +15,8 @@ app.get('/',(req,res)=>{
 
 app.use('/api/v1',employeeRoute);
 
-const port=process.env.PORT || 4000;
+const port=process.env.PORT;
+
 app.listen(port,()=>{
     console.log(`App is listening on port : ${port}`);
 })

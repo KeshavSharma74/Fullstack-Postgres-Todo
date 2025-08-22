@@ -7,7 +7,7 @@ const Table = ({onEditEmployee, name}) => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response = await axios.get('http://localhost:3000/api/v1/get-employees');
+        const response = await axios.get('https://employee-management-system-postgres-two.vercel.app/api/v1/get-employees');
         // console.log("response : ", response);
         setClients(response.data.data);
       } catch (error) {
@@ -19,7 +19,7 @@ const Table = ({onEditEmployee, name}) => {
 
   const handleDelete = async(id)=>{
     try{
-      const response = await axios.delete(`http://localhost:3000/api/v1/delete-employee/${id}`);
+      const response = await axios.delete(`https://employee-management-system-postgres-two.vercel.app/api/v1/delete-employee/${id}`);
       if(response.data.data){
         console.log("Employee Deleted Successfully.");
       }
