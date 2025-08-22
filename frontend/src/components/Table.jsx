@@ -15,7 +15,7 @@ const Table = ({onEditEmployee, name}) => {
       }
     }
     fetchData();
-  },)
+  },[])
 
   const handleDelete = async(id)=>{
     try{
